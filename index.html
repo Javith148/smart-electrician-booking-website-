@@ -1,629 +1,1218 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
-    <link rel="stylesheet" href="/static/index.css">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Electrician Booking</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='index.css') }}">
 
     <style>
-        #profilebtn{
-            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPP1unnKOCpklZxN2N1GT-_LkkoMna4iOXbXK_nyoIGbb8rB8vU2az80s&s');
-            background-size: cover;
-            background-position: center;
-            border: none;
-            color: white;
-            width: 40px;
-            height: 40px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 50%;
-            position: relative;
-            right: 2%;
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
         }
 
-        
-        /* Global Styles */
-        :root {
-            font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            font-weight: 400;
-            background-color: rgb(255, 255, 255);
-            font-synthesis: none;
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
-            display: flex;
-            flex-direction: column;
-            place-items: center;
+            padding: 0;
+
             min-width: 320px;
             min-height: 100vh;
+
+            font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+
+            background-color: #ffffff;
+
+            overflow-x: hidden;
+
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
- /* Navbar Styles */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 99%;
-    height: 70px;
-    background-color: white; 
-    
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
 
-.menu {
-    display: flex;
-    list-style: none;
-    margin: 0 auto; /* Center the menu */
-    padding: 0;
-    justify-content: center; /* Align items in the center */
-    width: 100%;
-}
+        /* =========================================
+           NAVBAR
+        ========================================= */
 
-.menu li {
-    margin: 0 20px; /* Adjust spacing between items */
-    font-size: 16px;
-    font-weight: 500;
-}
+        .navbar {
+            position: fixed;
 
-.menu a {
-    text-decoration: none;
-    color: #021123;
-    text-transform: capitalize;
-    transition: color 0.3s ease;
-}
+            top: 0;
+            left: 0;
 
-.menu a:hover {
-    color: #447bbe; /* Highlight color */
-}
-
-/* Navbar Logo */
-.navbar-logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: #021123; /* Text color */
-    text-transform: uppercase;
-    text-decoration: none;
-    margin-right: auto; /* Push logo to the left */
-}
-
-/* Navbar Toggle */
-.navbar-toggle {
-    display: none;
-    flex-direction: column;
-    cursor: pointer;
-    gap: 5px;
-  padding-right: 20px;
-}
-
-.navbar-toggle div {
-    width: 25px;
-    height: 3px;
-    background-color: #021123; /* Toggle icon color */
-    transition: all 0.3s ease;
-}
-
-/* Mobile Menu */
-
-/* Mobile Menu */
-@media (max-width: 768px) {
-    .menu {
-        display: none; /* Hide menu by default */
-        flex-direction: column;
-        background-color: #021123; /* Menu background */
-        color: white;
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 50%;
-        height: auto; /* Full screen height */
-        border-radius: 5px;
-        padding: 20px 0;
-        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-        transform: translateX(100%);
-        transition: transform 0.3s ease, opacity 0.3s ease;
-        opacity: 0;
-        z-index: 999;
-    }
-
-    .menu.active {
-        display: flex; /* Show menu when active */
-        transform: translateX(0);
-        opacity: 1;
-    }
-
-    .menu li {
-        margin: 20px 0;
-        text-align: center; /* Center text on smaller screens */
-    }
-
-    .menu a {
-        color: white; /* White text color for mobile view */
-        font-size: 16px;
-        transition: color 0.3s ease;
-        text-decoration: none;
-    }
-
-    .menu a:hover {
-        color: #447bbe; /* Highlight color on hover */
-    }
-
-    .navbar-toggle {
-        display: flex;
-    }
-
-    /* Show close button only in mobile view */
-    .menu .close-btn {
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 24px;
-        color: white;
-        cursor: pointer;
-        margin-right: 20px;
-        display: block; /* Show in mobile */
-    }
-}
-
-/* Desktop View - Hide Close Button */
-@media (min-width: 769px) {
-
-   
-    .menu .close-btn {
-        display: none; /* Hide close button in normal navbar */
-    }
-}
-
-/* Navbar Toggle Animation */
-.navbar-toggle.active div:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-}
-
-.navbar-toggle.active div:nth-child(2) {
-    opacity: 0;
-}
-
-.navbar-toggle.active div:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-}
-
-
-
-        /* Hero Section */
-        .hero {
-          position: relative;
-          top: 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 100px 1rem;
-            width: 90%;
-            text-align: center;
-        }
-
-        .hero h2 {
-            font-size: 70px;
-            max-width: 800px;
-            line-height: 1;
-            text-align: center;
-            font-weight: bold;
-            text-transform: capitalize;
-            margin-bottom: 20px;
-            color: #021123;
-        }
-
-        .hero p {
-            font-size: 18px;
-            max-width: 600px;
-            color: #021123;
-        }
-
-        .registerbtn {
-            text-decoration: none;
-            color: white;
-            background-color: #021123;
-            padding: 10px 20px;
-            font-weight: 450;
-            font-size: 15px;
-            letter-spacing: 1.5px;
-            border-radius: 17px;
-            margin-top: 20px;
-        }
-
-        /* Services Section */
-        .services-section {
-            padding: 5rem 2rem;
-            background-color: #f7fafc;
             width: 100%;
-            box-sizing: border-box;
-        }
+            height: 70px;
 
-        .services-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #2d3748;
-            font-weight: 700;
-        }
+            padding: 0 5%;
 
-        .services-row {
+            background-color: #ffffff;
+
             display: flex;
-            gap: 2rem;
-            justify-content: space-around;
-            flex-wrap: wrap;
-        }
-
-        /* Service Card Styles */
-        .service-card {
-            background-color: #fff;
-            padding: 1.5rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            flex: 1 1 200px; /* Flexible cards with a minimum width of 200px */
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
-            height: 100%;
+
+            z-index: 1000;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
         }
 
-        .service-card:hover {
-            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-        }
 
-        .service-icon {
+        /* Logo */
+
+        .navbar-logo {
             color: #021123;
-            margin-bottom: 1rem;
-            font-size: 3rem;
+
+            text-decoration: none;
+
+            font-size: 20px;
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: 0.3s ease;
         }
 
-        .service-icon:hover {
+        .navbar-logo:hover {
             color: #447bbe;
         }
 
-        .service-title {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
+
+        /* Right side */
+
+        .navbar-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        /* Desktop Menu */
+
+        .menu {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            list-style: none;
+
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu li {
+            margin: 0;
+            padding: 0;
+        }
+
+
+        .menu a {
+            color: #021123;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            transition: 0.3s ease;
+        }
+
+
+        .menu a:hover {
+            color: #447bbe;
+        }
+
+
+        /* Close Button */
+
+        .close-btn {
+            display: none;
+        }
+
+
+        /* =========================================
+           USER PROFILE ICON
+        ========================================= */
+
+        .profile-btn {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background-color: #021123;
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+
+        .profile-btn i {
+            font-size: 18px;
+        }
+
+
+        .profile-btn:hover {
+            background-color: #447bbe;
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================================
+           HAMBURGER
+        ========================================= */
+
+        .navbar-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            padding: 8px;
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 5px;
+
+            z-index: 1200;
+        }
+
+
+        .navbar-toggle span {
+            display: block;
+
+            width: 25px;
+            height: 3px;
+
+            background-color: #021123;
+
+            border-radius: 5px;
+
+            transition: 0.3s ease;
+        }
+
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .hero {
+            width: 100%;
+
+            min-height: 100vh;
+
+            padding: 140px 20px 80px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+        }
+
+
+        .hero h2 {
+            width: 100%;
+
+            max-width: 850px;
+
+            margin: 0 0 20px;
+
+            color: #021123;
+
+            font-size: clamp(38px, 6vw, 70px);
+
+            line-height: 1.05;
+
+            font-weight: 700;
+
+            text-transform: capitalize;
+        }
+
+
+        .hero p {
+            width: 100%;
+
+            max-width: 650px;
+
+            margin: 0;
+
+            color: #021123;
+
+            font-size: clamp(14px, 2vw, 18px);
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           BOOK NOW BUTTON
+        ========================================= */
+
+        .registerbtn {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 12px 25px;
+
+            background-color: #021123;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 500;
+
+            letter-spacing: 1px;
+
+            border-radius: 17px;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+        }
+
+
+        .registerbtn:hover {
+            background-color: #447bbe;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           SERVICES SECTION
+        ========================================= */
+
+        .services-section {
+            width: 100%;
+
+            padding: 80px 5%;
+
+            background-color: #f7fafc;
+        }
+
+
+        .services-title {
+            margin: 0 0 45px;
+
+            text-align: center;
+
+            font-size: clamp(28px, 4vw, 40px);
+
+            font-weight: 700;
+
             color: #2d3748;
+        }
+
+
+        .services-row {
+            width: 100%;
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* =========================================
+           SERVICE CARD
+        ========================================= */
+
+        .service-card {
+            width: 100%;
+
+            min-height: 230px;
+
+            padding: 25px;
+
+            background-color: #ffffff;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s ease;
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .service-icon {
+            margin-bottom: 15px;
+
+            font-size: 42px;
+
+            color: #021123;
+
+            transition: 0.3s ease;
+        }
+
+
+        .service-card:hover .service-icon {
+            color: #447bbe;
+        }
+
+
+        .service-title {
+            margin: 10px 0;
+
+            font-size: 19px;
+
             font-weight: 600;
+
+            color: #2d3748;
+
+            transition: 0.3s ease;
         }
 
-        .service-description {
-            font-size: 0.9rem;
-            color: #4a5568;
-            line-height: 1.5;
-            flex-grow: 1;
-            height: auto;
-            overflow: hidden;
-        }
 
-        /* Hover Effects */
         .service-card:hover .service-title {
             color: #447bbe;
         }
 
-        .service-card:hover .service-description {
-            color: #447bbe;
+
+        .service-description {
+            margin: 0;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            color: #4a5568;
         }
 
-        /* Responsive Styles */
+
+        /* =========================================
+           TABLET
+        ========================================= */
+
+        @media (max-width: 1024px) {
+
+            .navbar {
+                padding: 0 30px;
+            }
+
+
+            .navbar-right {
+                gap: 18px;
+            }
+
+
+            .menu {
+                gap: 20px;
+            }
+
+
+            .menu a {
+                font-size: 14px;
+            }
+
+
+            .services-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
         @media (max-width: 768px) {
-            .services-title {
-                font-size: 2rem;
+
+            /* Navbar */
+
+            .navbar {
+                height: 65px;
+
+                padding: 0 18px;
             }
 
-            .service-title {
-                font-size: 1.125rem;
+
+            .navbar-logo {
+                font-size: 16px;
             }
 
-            .service-description {
-                font-size: 0.875rem;
+
+            .navbar-right {
+                gap: 8px;
             }
+
+
+            /* Hide desktop menu */
+
+            .menu {
+
+                position: fixed;
+
+                top: 0;
+
+                right: -100%;
+
+                width: min(80%, 320px);
+
+                height: 100vh;
+
+                padding: 80px 25px 30px;
+
+                display: flex;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                justify-content: flex-start;
+
+                gap: 10px;
+
+                background-color: #021123;
+
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.20);
+
+                transition: right 0.3s ease;
+
+                z-index: 1100;
+            }
+
+
+            /* Open menu */
+
+            .menu.active {
+                right: 0;
+            }
+
+
+            .menu li {
+                width: 100%;
+
+                margin: 0;
+            }
+
+
+            .menu a {
+                display: block;
+
+                width: 100%;
+
+                padding: 15px 10px;
+
+                color: #ffffff;
+
+                font-size: 16px;
+
+                border-radius: 8px;
+            }
+
+
+            .menu a:hover {
+                background-color: rgba(255, 255, 255, 0.10);
+
+                color: #ffffff;
+            }
+
+
+            /* Close button */
+
+            .menu .close-btn {
+
+                display: block;
+
+                position: absolute;
+
+                top: 18px;
+
+                right: 20px;
+
+                width: auto;
+
+                padding: 0;
+
+                color: #ffffff;
+
+                font-size: 32px;
+
+                cursor: pointer;
+
+                background: transparent;
+            }
+
+
+            .menu .close-btn:hover {
+                background: transparent;
+            }
+
+
+            /* Hamburger */
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+
+            /* User */
+
+            .profile-btn {
+                width: 38px;
+                height: 38px;
+            }
+
+
+            .profile-btn i {
+                font-size: 16px;
+            }
+
+
+            /* Hero */
+
+            .hero {
+                min-height: 100vh;
+
+                padding: 120px 20px 60px;
+            }
+
+
+            .hero h2 {
+                font-size: clamp(32px, 9vw, 48px);
+
+                line-height: 1.1;
+            }
+
+
+            .hero p {
+                font-size: 15px;
+
+                line-height: 1.6;
+            }
+
+
+            /* Services */
+
+            .services-section {
+                padding: 60px 20px;
+            }
+
+
+            .services-row {
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+            }
+
+
+            .service-card {
+                min-height: auto;
+
+                padding: 25px 20px;
+            }
+
         }
+
+
+        /* =========================================
+           SMALL MOBILE
+        ========================================= */
 
         @media (max-width: 480px) {
-           
 
-              #user_icon{
-            padding-right:10px;
-            width: 20px;
-            height: 20px;
-        }
+            .navbar {
+                padding: 0 12px;
+            }
+
+
+            .navbar-logo {
+                font-size: 14px;
+            }
+
+
+            .navbar-right {
+                gap: 5px;
+            }
+
+
+            .profile-btn {
+                width: 35px;
+                height: 35px;
+            }
+
+
+            .profile-btn i {
+                font-size: 15px;
+            }
+
+
+            .navbar-toggle {
+                width: 38px;
+                height: 38px;
+
+                padding: 6px;
+            }
+
+
+            .navbar-toggle span {
+                width: 23px;
+            }
+
+
+            /* Hero */
+
+            .hero {
+                padding: 110px 15px 60px;
+            }
+
+
             .hero h2 {
                 font-size: 32px;
             }
 
+
             .hero p {
                 font-size: 14px;
-                padding: 0 20px;
             }
+
+
+            .registerbtn {
+                width: 100%;
+
+                max-width: 220px;
+
+                padding: 12px 20px;
+            }
+
+
+            /* Services */
+
+            .services-section {
+                padding: 50px 15px;
+            }
+
+
+            .services-title {
+                font-size: 28px;
+
+                margin-bottom: 35px;
+            }
+
 
             .service-card {
-                padding: 1rem;
+                padding: 20px 15px;
             }
 
-            .service-title {
-                font-size: 1rem;
-            }
-
-            .service-description {
-                font-size: 0.875rem;
-            }
 
             .service-icon {
-                font-size: 2rem;
+                font-size: 36px;
             }
-        }
 
 
-        
-        #user_icon{
-            padding-right: 30px;
-            width: 35px;
-            height: 35px;
-        }
-        .login_container{
-            position: relative;
-            top: 10%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            
-        }
-        .form-container{
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            width: 300px;
-            margin: 10px;
-            display: none;
-        }
-
-        .form-container.active {
-            display: block; /* Show active form */
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 24px; /* Adjusted for a professional look */
-            color: #333; /* Darker, professional tone */
-        }
-        label {
-            font-size: 14px; /* Make labels smaller but readable */
-            color: #666; /* Soft color for text */
-            margin-bottom: 5px;
-        }
-        input[type="text"], input[type="password"], input[type="email"], input[type="tel"] {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px; /* More consistent font size */
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #021123;
-            border: none;
-            color: white;
-            font-size: 16px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #5870b7;
-        }
-        .message {
-            text-align: center;
-            margin-top: 10px;
-        }
-        .toggle-link {
-            text-align: center;
-            cursor: pointer;
-            color: #021123;
-            font-weight: bold; /* Emphasize the link */
-        }
-        .input-container {
-            position: relative;
-        }
-        .eye-icon {
-            position: absolute;
-            right: 10px;
-            top: 12px;
-            cursor: pointer;
-        }
-        #body_container{
-                position: absolute; top: 0%; left: 0%; 
-                display:none;
-                font-family: Arial, sans-serif;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 250%;
-                width: 100%;
-                background: rgba(16, 16, 16, 0.5); /* Semi-transparent background */
-                backdrop-filter: blur(10px); /* Apply blur effect */
-                -webkit-backdrop-filter: blur(10px); /* Safari compatibility */
+            .service-title {
+                font-size: 17px;
             }
- 
+
+
+            .service-description {
+                font-size: 13px;
+            }
+
+        }
+
     </style>
-    
+
 </head>
+
+
 <body>
 
-    <!-- Navbar -->
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
     <header>
-      <nav class="navbar">
-          <a href="#" class="navbar-logo">MyBrand</a>
-          <ul class="menu">
-              <!-- Close Button -->
-              <li class="close-btn">&times;close</li>
-              <li><a href="#">Home</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#">Option 2</a></li>
-            
-              <li><a href="{{ url_for('workerlogin') }}" class="log"> woker Login</a></li>
-            </ul>
-              <a href="{{ url_for('userlogin') }}" id="profilebtn" class="btn"></a>
 
-          <div class="navbar-toggle">
-              <div></div>
-              <div></div>
-              <div></div>
-          </div>
-      </nav>
-  </header>
-  
-  
+        <nav class="navbar">
 
-    <!-- Hero Section -->
-    <div class="hero">
-        <h2 id="headtxt">Book Reliable Electricians Near You!</h2>
-        <p>It easily connects you with certified electricians for repairs and installations. Quick, safe, and stress-free booking at your fingertips.</p>
-        <a href="{{ url_for('booking') }}" class="registerbtn" id="bookNowBtn" onclick="checkLogin(event)">Book Now</a>
-        
-    </div>
+            <!-- Logo -->
+
+            <a href="#" class="navbar-logo">
+                Smart Electrician Booking
+            </a>
 
 
-    
+            <div class="navbar-right">
 
 
-    <!-- Services Section -->
-    <section id="services" class="services-section" >
-        <div class="container">
-            <h2 class="services-title">Our Services</h2>
-            <div class="services-row">
-                <!-- Service 1 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3 class="service-title">Repairs & Maintenance</h3>
-                    <p class="service-description">Expert electrical repairs and maintenance services for your home or business.</p>
-                </div>
+                <!-- Navigation Menu -->
 
-                <!-- Service 2 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="service-title">Safety Inspections</h3>
-                    <p class="service-description">Comprehensive electrical safety inspections and certifications.</p>
-                </div>
+                <ul class="menu">
 
-                <!-- Service 3 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3 class="service-title">Lighting Installation</h3>
-                    <p class="service-description">Professional installation of all types of lighting fixtures.</p>
-                </div>
+                    <!-- Mobile Close -->
 
-                <!-- Service 4 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h3 class="service-title">Home Automation</h3>
-                    <p class="service-description">Smart home electrical solutions and automation systems.</p>
-                </div>
+                    <li class="close-btn">
+                        &times;
+                    </li>
 
-                <!-- Service 5 -->
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-ambulance"></i>
-                    </div>
-                    <h3 class="service-title">Emergency Services</h3>
-                    <p class="service-description">24/7 emergency electrical services when you need them most.</p>
-                </div>
-                <div class="service-card">
-                  <div class="service-icon">
-                    <i class="fas fa-bolt"></i> <!-- Power icon -->
-                  </div>
-                  <h3 class="service-title">Power Solutions</h3>
-                  <p class="service-description">Backup power systems and electrical panel upgrades.</p>
-                </div>
-                  <!-- Service 7: Electrical Troubleshooting -->
-                   <div class="service-card">
-                   <div class="service-icon">
-                       <i class="fas fa-search"></i> <!-- Search Icon -->
-                         </div>
-                         <h3 class="service-title">Electrical Troubleshooting</h3>
-                       <p class="service-description">Identify and fix electrical issues with expert diagnostics and repair.</p>
-                       </div>
 
-      <!-- Service 8: Circuit Breaker Installation -->
-      <div class="service-card">
-        <div class="service-icon">
-          <i class="fas fa-plug"></i> <!-- Plug Icon -->
-        </div>
-        <h3 class="service-title">Circuit Breaker Installation</h3>
-        <p class="service-description">Install and upgrade circuit breakers for safety and efficiency.</p>
-      </div>
+                    <!-- Home -->
+
+                    <li>
+                        <a href="#">
+                            Home
+                        </a>
+                    </li>
+
+
+                    <!-- Services -->
+
+                    <li>
+                        <a href="#services">
+                            Services
+                        </a>
+                    </li>
+
+
+                    <!-- Option 2 -->
+
+                    <li>
+                        <a href="#"
+                           onclick="backendOffline(event)">
+                            Option 2
+                        </a>
+                    </li>
+
+
+                    <!-- Worker Login -->
+
+                    <li>
+                        <a href="#"
+                           onclick="backendOffline(event)">
+                            Worker Login
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <!-- User Login Icon -->
+
+                <a href="#"
+                   id="profilebtn"
+                   class="profile-btn"
+                   onclick="backendOffline(event)"
+                   aria-label="User Login">
+
+                    <i class="fas fa-user"></i>
+
+                </a>
+
+
+                <!-- Hamburger -->
+
+                <button class="navbar-toggle"
+                        type="button"
+                        aria-label="Open navigation menu">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
 
             </div>
-        </div>
-    </section>
 
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <main>
+
+        <section class="hero">
+
+            <h2 id="headtxt">
+                Book Reliable Electricians Near You!
+            </h2>
+
+
+            <p>
+                It easily connects you with certified electricians
+                for repairs and installations. Quick, safe, and
+                stress-free booking at your fingertips.
+            </p>
+
+
+            <!-- Book Now -->
+
+            <a href="#"
+               class="registerbtn"
+               id="bookNowBtn"
+               onclick="backendOffline(event)">
+
+                Book Now
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =========================================
+             SERVICES
+        ========================================== -->
+
+        <section id="services"
+                 class="services-section">
+
+            <div class="container">
+
+
+                <h2 class="services-title">
+                    Our Services
+                </h2>
+
+
+                <div class="services-row">
+
+
+                    <!-- Service 1 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Repairs & Maintenance
+                        </h3>
+
+                        <p class="service-description">
+                            Expert electrical repairs and
+                            maintenance services for your
+                            home or business.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 2 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Safety Inspections
+                        </h3>
+
+                        <p class="service-description">
+                            Comprehensive electrical safety
+                            inspections and certifications.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 3 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Lighting Installation
+                        </h3>
+
+                        <p class="service-description">
+                            Professional installation of all
+                            types of lighting fixtures.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 4 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Home Automation
+                        </h3>
+
+                        <p class="service-description">
+                            Smart home electrical solutions
+                            and automation systems.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 5 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Emergency Services
+                        </h3>
+
+                        <p class="service-description">
+                            24/7 emergency electrical services
+                            when you need them most.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 6 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Power Solutions
+                        </h3>
+
+                        <p class="service-description">
+                            Backup power systems and
+                            electrical panel upgrades.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 7 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Electrical Troubleshooting
+                        </h3>
+
+                        <p class="service-description">
+                            Identify and fix electrical issues
+                            with expert diagnostics and repair.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Service 8 -->
+
+                    <div class="service-card">
+
+                        <div class="service-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+
+                        <h3 class="service-title">
+                            Circuit Breaker Installation
+                        </h3>
+
+                        <p class="service-description">
+                            Install and upgrade circuit breakers
+                            for safety and efficiency.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =========================================
+           MOBILE MENU
+        ========================================== */
+
+        const toggle =
+            document.querySelector('.navbar-toggle');
+
+        const menu =
+            document.querySelector('.menu');
+
+        const closeBtn =
+            document.querySelector('.close-btn');
+
+
+        /* Open Menu */
+
+        toggle.addEventListener('click', function () {
+
+            menu.classList.add('active');
+
+        });
+
+
+        /* Close Menu */
+
+        closeBtn.addEventListener('click', function () {
+
+            menu.classList.remove('active');
+
+        });
+
+
+        /* Close menu after clicking a link */
+
+        document
+            .querySelectorAll('.menu a')
+            .forEach(function (link) {
+
+                link.addEventListener('click', function () {
+
+                    menu.classList.remove('active');
+
+                });
+
+            });
+
+
+
+        /* =========================================
+           BACKEND OFFLINE ALERT
+        ========================================== */
+
+        function backendOffline(event) {
+
+            if (event) {
+
+                event.preventDefault();
+
+            }
+
+
+            alert(
+                "Backend is offline.\n\n" +
+                "Please start the backend server and try again."
+            );
+
+
+            return false;
+
+        }
+
+
+    </script>
 
 
 </body>
-
-  <script>
-  const toggle = document.querySelector('.navbar-toggle');
-const menu = document.querySelector('.menu');
-const closeBtn = document.querySelector('.close-btn');
-
-// Open Menu
-toggle.addEventListener('click', () => {
-    menu.classList.toggle('active');
-});
-
-// Close Menu
-closeBtn.addEventListener('click', () => {
-    menu.classList.remove('active');
-});
-
-
-
-    
-</script>
-<script>
-
-function checkLogin(event) {
-        // Check if the user is logged in
-        // If the session has 'username', the user is logged in
-        {% if 'username' in session %}
-            // User is logged in, allow the booking
-            return true;
-        {% else %}
-            // User is not logged in, prevent default action and show an alert
-            event.preventDefault();
-            document.getElementById('headtxt').innerHTML="The 'Sign Up' option is located at the top right corner of the home page"
-            document.getElementById('headtxt').style.fontSize="50px"
-            alert("Please login first to access electrician booking. ");
-            return false;
-        {% endif %}
-    }
-</script>
 
 </html>
